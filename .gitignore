@@ -1,0 +1,20 @@
+# System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Currently, you don't have node_modules or a build folder,
+# but it's good practice to include them for the future:
+node_modules/
+dist/
+build/
+.env

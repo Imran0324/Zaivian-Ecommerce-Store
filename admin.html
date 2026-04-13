@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Zavian</title>
+    <link rel="icon" type="image/png"
+        href="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/admin_favicon_uvunvu.png">
+    <link rel="shortcut icon" type="image/png"
+        href="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/admin_favicon_uvunvu.png">
+    <link rel="apple-touch-icon"
+        href="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/admin_favicon_uvunvu.png">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>Admin Login</h2>
+                    <p>Zaivian Admin Panel</p>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <input type="text" id="username" name="username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <input type="password" id="password" name="password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+                <div class="login-footer">
+                    <a href="index.html" class="back-link">
+                        <i class="fas fa-arrow-left"></i> Back to Website
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Admin Panel</h2>
+                <p>Zavian Management</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="products">
+                    <i class="fas fa-tshirt"></i> Products
+                </a>
+                <a href="#" class="nav-item" data-section="orders">
+                    <i class="fas fa-shopping-bag"></i> Orders
+                    <span class="order-badge" id="orderBadge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-section="payment-verifications">
+                    <i class="fas fa-check-circle"></i> Payment Verifications
+                </a>
+                <a href="#" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-pie"></i> Analytics
+                </a>
+                <a href="#" class="nav-item" data-section="users">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a href="#" class="nav-item" data-section="stock">
+                    <i class="fas fa-boxes"></i> Stock Management
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="admin-header">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="header-actions">
+                    <a href="index.html" target="_blank" class="view-site-btn">
+                        <i class="fas fa-external-link-alt"></i> <span class="view-site-text">View Site</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingOrders">0</h3>
+                            <p>Pending Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-bar"></i> Recent Orders</h3>
+                        <div id="recentOrders" class="recent-orders">
+                            <!-- Recent orders will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Low Stock Alert</h3>
+                        <div id="lowStockAlert" class="low-stock-list">
+                            <!-- Low stock items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products" class="content-section">
+                <div class="section-header">
+                    <h2>Product Management</h2>
+                    <button class="btn-primary" onclick="openProductModal()">
+                        <i class="fas fa-plus"></i> Add New Product
+                    </button>
+                </div>
+                <div class="products-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="content-section">
+                <div class="section-header">
+                    <h2>Order Management</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="payment_verified">Payment Verified</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                        <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+                    </div>
+                </div>
+                <div class="orders-container" id="ordersContainer">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Payment Verifications Section -->
+            <section id="payment-verifications" class="content-section">
+                <div class="section-header">
+                    <h2>Payment Verifications</h2>
+                    <p class="section-subtitle">View all completed orders with verified payments</p>
+                </div>
+                <div class="payment-verifications-container" id="paymentVerificationsContainer">
+                    <div class="loading-state">
+                        <i class="fas fa-spinner fa-spin"></i> Loading payment verifications...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="content-section">
+                <div class="section-header">
+                    <h2>Analytics & Reports</h2>
+                    <div class="analytics-filters">
+                        <select id="analyticsPeriod" class="analytics-select" onchange="loadAnalytics()">
+                            <option value="all">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <!-- Revenue Overview -->
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-dollar-sign"></i> Revenue Overview</h3>
+                        <div class="analytics-stats">
+                            <div class="analytics-stat-item">
+                                <span class="stat-label">Total Revenue</span>
+                                <span class="stat-value" id="analyticsTotalRevenue">$0</span>
+                            </div>
+                            <div class="analytics-stat-item">
+                                <span class="stat-label">Completed Orders</span>
+                                <span class="stat-value" id="analyticsCompletedOrders">0</span>
+                            </div>
+                            <div class="analytics-stat-item">
+                                <span class="stat-label">Average Order Value</span>
+                                <span class="stat-value" id="analyticsAvgOrder">$0</span>
+                            </div>
+                            <div class="analytics-stat-item">
+                                <span class="stat-label">Total Items Sold</span>
+                                <span class="stat-value" id="analyticsItemsSold">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-credit-card"></i> Payment Methods</h3>
+                        <div id="paymentMethodsChart" class="chart-container">
+                            <!-- Chart will be rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Order Status Distribution -->
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-chart-pie"></i> Order Status</h3>
+                        <div id="orderStatusChart" class="chart-container">
+                            <!-- Chart will be rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Best Selling Products -->
+                    <div class="analytics-card full-width">
+                        <h3><i class="fas fa-trophy"></i> Best Selling Products</h3>
+                        <div id="bestSellingProducts" class="products-list">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Sales Trend -->
+                    <div class="analytics-card full-width">
+                        <h3><i class="fas fa-chart-line"></i> Sales Trend</h3>
+                        <div id="salesTrendChart" class="chart-container trend-chart">
+                            <!-- Trend chart will be rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Customer Analytics -->
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-users"></i> Customer Analytics</h3>
+                        <div class="analytics-stats">
+                            <div class="analytics-stat-item">
+                                <span class="stat-label">Total Customers</span>
+                                <span class="stat-value" id="totalCustomers">0</span>
+                            </div>
+                            <div class="analytics-stat-item">
+                                <span class="stat-label">New Customers</span>
+                                <span class="stat-value" id="newCustomers">0</span>
+                            </div>
+                            <div class="analytics-stat-item">
+                                <span class="stat-label">Repeat Customers</span>
+                                <span class="stat-value" id="repeatCustomers">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revenue by Day -->
+                    <div class="analytics-card full-width">
+                        <h3><i class="fas fa-calendar-day"></i> Daily Revenue (Last 7 Days)</h3>
+                        <div id="dailyRevenueChart" class="chart-container trend-chart">
+                            <!-- Daily revenue chart will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="content-section">
+                <div class="section-header">
+                    <h2>User Management</h2>
+                    <p class="section-subtitle">View all users who have signed up and proceeded to checkout</p>
+                </div>
+                <div class="users-container" id="usersContainer">
+                    <div class="loading-state">
+                        <i class="fas fa-spinner fa-spin"></i> Loading users...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stock Management Section -->
+            <section id="stock" class="content-section">
+                <div class="section-header">
+                    <h2>Stock Management</h2>
+                </div>
+                <div class="stock-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Current Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody">
+                            <!-- Stock data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-shipping-fast"></i> Shipping Settings</h3>
+                        <div class="form-group">
+                            <label for="shippingFee">Shipping Fee ($)</label>
+                            <input type="number" id="shippingFee" min="0" step="1">
+                            <button class="btn-primary" onclick="updateShippingFeeAdmin()">Update</button>
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <h3><i class="fas fa-database"></i> Data Management</h3>
+                        <div class="export-options">
+                            <div class="export-section">
+                                <h4>Export Orders</h4>
+                                <div class="export-buttons">
+                                    <button class="btn-export btn-csv" onclick="exportOrdersCSV()">
+                                        <i class="fas fa-file-csv"></i> Export Orders (CSV)
+                                    </button>
+                                    <button class="btn-export btn-pdf" onclick="exportOrdersPDF()">
+                                        <i class="fas fa-file-pdf"></i> Export Orders (PDF)
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="export-section">
+                                <h4>Export Products</h4>
+                                <div class="export-buttons">
+                                    <button class="btn-export btn-csv" onclick="exportProductsCSV()">
+                                        <i class="fas fa-file-csv"></i> Export Products (CSV)
+                                    </button>
+                                    <button class="btn-export btn-pdf" onclick="exportProductsPDF()">
+                                        <i class="fas fa-file-pdf"></i> Export Products (PDF)
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="export-section">
+                                <h4>Export Users</h4>
+                                <div class="export-buttons">
+                                    <button class="btn-export btn-csv" onclick="exportUsersCSV()">
+                                        <i class="fas fa-file-csv"></i> Export Users (CSV)
+                                    </button>
+                                    <button class="btn-export btn-pdf" onclick="exportUsersPDF()">
+                                        <i class="fas fa-file-pdf"></i> Export Users (PDF)
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="export-section">
+                                <h4>Export Payments</h4>
+                                <div class="export-buttons">
+                                    <button class="btn-export btn-csv" onclick="exportPaymentsCSV()">
+                                        <i class="fas fa-file-csv"></i> Export Payments (CSV)
+                                    </button>
+                                    <button class="btn-export btn-pdf" onclick="exportPaymentsPDF()">
+                                        <i class="fas fa-file-pdf"></i> Export Payments (PDF)
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="export-section">
+                                <h4>Export All Data</h4>
+                                <div class="export-buttons">
+                                    <button class="btn-export btn-csv" onclick="exportAllCSV()">
+                                        <i class="fas fa-file-csv"></i> Export All (CSV)
+                                    </button>
+                                    <button class="btn-export btn-pdf" onclick="exportAllPDF()">
+                                        <i class="fas fa-file-pdf"></i> Export All (PDF)
+                                    </button>
+                                    <button class="btn-export btn-json" onclick="exportData()">
+                                        <i class="fas fa-file-code"></i> Export All (JSON)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="settings-actions" style="margin-top: 2rem;">
+                            <button class="btn-danger" onclick="clearAllData()">
+                                <i class="fas fa-trash"></i> Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Add New Product</h3>
+                <span class="close" onclick="closeProductModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Product Name *</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Price ($) *</label>
+                            <input type="number" id="productPrice" min="0" step="1" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productStock">Stock *</label>
+                            <input type="number" id="productStock" min="0" step="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productColor">Color *</label>
+                            <input type="color" id="productColor" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImages">Product Images *</label>
+                        <div id="imagesContainer">
+                            <div class="image-input-row">
+                                <input type="text" class="product-image-input" placeholder="./images/images.jpg"
+                                    required>
+                                <button type="button" class="btn-remove-image" onclick="removeImageRow(this)"
+                                    style="display: none;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add-image" onclick="addImageRow()">
+                            <i class="fas fa-plus"></i> Add Another Image
+                        </button>
+                        <small style="display: block; margin-top: 0.5rem; color: #666;">Add at least one image URL. You
+                            can add multiple images for a product.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Available Sizes for Purchase *</label>
+                        <div class="available-sizes-checkboxes">
+                            <label class="size-checkbox-label">
+                                <input type="checkbox" id="sizeS" value="S" checked>
+                                <span class="size-checkbox-text">Small (S)</span>
+                            </label>
+                            <label class="size-checkbox-label">
+                                <input type="checkbox" id="sizeM" value="M" checked>
+                                <span class="size-checkbox-text">Medium (M)</span>
+                            </label>
+                            <label class="size-checkbox-label">
+                                <input type="checkbox" id="sizeL" value="L" checked>
+                                <span class="size-checkbox-text">Large (L)</span>
+                            </label>
+                            <label class="size-checkbox-label">
+                                <input type="checkbox" id="sizeXL" value="XL" checked>
+                                <span class="size-checkbox-text">Extra Large (XL)</span>
+                            </label>
+                        </div>
+                        <small style="display: block; margin-top: 0.5rem; color: #666;">Select which sizes customers can
+                            choose when ordering this product.</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Size-Specific Measurements (Optional)</label>
+                        <small style="display: block; margin-bottom: 1rem; color: #666;">Add different measurements for
+                            each size. If not provided, general measurements above will be used.</small>
+
+                        <div class="size-specific-container">
+                            <div class="size-specific-section">
+                                <h4>Small (S)</h4>
+                                <div id="sizeMeasurementsS" class="size-measurements-grid">
+                                    <!-- Will be populated dynamically -->
+                                </div>
+                                <button type="button" class="btn-add-size-measurement"
+                                    onclick="addSizeMeasurement('S')">
+                                    <i class="fas fa-plus"></i> Add Measurement
+                                </button>
+                            </div>
+
+                            <div class="size-specific-section">
+                                <h4>Medium (M)</h4>
+                                <div id="sizeMeasurementsM" class="size-measurements-grid">
+                                    <!-- Will be populated dynamically -->
+                                </div>
+                                <button type="button" class="btn-add-size-measurement"
+                                    onclick="addSizeMeasurement('M')">
+                                    <i class="fas fa-plus"></i> Add Measurement
+                                </button>
+                            </div>
+
+                            <div class="size-specific-section">
+                                <h4>Large (L)</h4>
+                                <div id="sizeMeasurementsL" class="size-measurements-grid">
+                                    <!-- Will be populated dynamically -->
+                                </div>
+                                <button type="button" class="btn-add-size-measurement"
+                                    onclick="addSizeMeasurement('L')">
+                                    <i class="fas fa-plus"></i> Add Measurement
+                                </button>
+                            </div>
+
+                            <div class="size-specific-section">
+                                <h4>Extra Large (XL)</h4>
+                                <div id="sizeMeasurementsXL" class="size-measurements-grid">
+                                    <!-- Will be populated dynamically -->
+                                </div>
+                                <button type="button" class="btn-add-size-measurement"
+                                    onclick="addSizeMeasurement('XL')">
+                                    <i class="fas fa-plus"></i> Add Measurement
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeProductModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stock Update Modal -->
+    <div id="stockModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Stock</h3>
+                <span class="close" onclick="closeStockModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="stockForm">
+                    <input type="hidden" id="stockProductId">
+                    <div class="form-group">
+                        <label for="stockProductName">Product Name</label>
+                        <input type="text" id="stockProductName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="stockCurrent">Current Stock</label>
+                        <input type="number" id="stockCurrent" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="stockNew">New Stock *</label>
+                        <input type="number" id="stockNew" min="0" step="1" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeStockModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Update Stock</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK v8 (compatible with script tags) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <!-- PDF Export Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Database Utilities -->
+    <script src="database.js"></script>
+
+    <!-- Admin Script -->
+    <script src="admin.js"></script>
+</body>
+
+</html>

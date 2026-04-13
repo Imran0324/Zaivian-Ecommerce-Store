@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaivian</title>
+    <link rel="icon" type="image/png"
+        href="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/logo_pfzebu.png">
+    <link rel="shortcut icon" type="image/png"
+        href="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/logo_pfzebu.png">
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/logo_pfzebu.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Cinzel:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Suppress harmless browser extension errors -->
+    <script>
+        // Suppress "message channel closed" errors from browser extensions
+        window.addEventListener('unhandledrejection', function (event) {
+            if (event.reason && event.reason.message &&
+                event.reason.message.includes('message channel closed')) {
+                event.preventDefault();
+                console.log('Suppressed harmless browser extension error');
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <!-- Auth Loading Overlay -->
+    <div id="authLoadingOverlay" class="auth-loading-overlay" style="display:none;" aria-live="assertive"
+        aria-label="Signing in">
+        <div class="auth-loading-content">
+            <div class="auth-loading-logo">
+                <img src="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/logo_pfzebu.png"
+                    alt="Zaivian Logo" class="auth-loading-logo-img">
+                <span class="auth-loading-brand">ZAIVIAN</span>
+            </div>
+            <div class="auth-loading-spinner">
+                <div class="auth-spinner-ring"></div>
+                <div class="auth-spinner-ring auth-spinner-ring--2"></div>
+                <div class="auth-spinner-ring auth-spinner-ring--3"></div>
+            </div>
+            <p class="auth-loading-text" id="authLoadingText">Signing you in…</p>
+            <div class="auth-loading-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#home" class="logo-link">
+                    <img src="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/logo_pfzebu.png"
+                        alt="Zavian Logo" class="logo-image">
+                    <div class="logo-text">
+                        <span class="logo-title">ZAIVIAN</span>
+                        <span class="logo-tagline">Elegant Fashion</span>
+                    </div>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-close-item"><button type="button" class="nav-close-btn" aria-label="Close menu"><i
+                            class="fas fa-arrow-left"></i> Back</button></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact Us </a></li>
+                <li id="navProfile" style="display: none;">
+                    <a href="#profile" class="profile-nav-link">
+                        <img src="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/users_icon_r24eut.png"
+                            alt="Profile" class="nav-profile-icon">
+                        <span>My Profile</span>
+                    </a>
+                </li>
+                <li id="navLogin"><a href="#" onclick="openLoginModal(); return false;">Login</a></li>
+                <li id="navSignup"><a href="#" onclick="openSignupModal(); return false;">Sign Up</a></li>
+                <li id="navLogout" style="display: none;"><a href="#" onclick="handleLogout(); return false;">Logout</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <div class="nav-icons">
+                    <button type="button" class="cart-icon" aria-label="Open shopping cart">
+                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+                <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu"
+                    aria-controls="navMenu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Background Video -->
+        <video class="hero-video" autoplay muted loop playsinline preload="auto">
+            <source
+                src="https://res.cloudinary.com/djxycuebj/video/upload/v1772041650/Modern_D_Animation_Generated_online-video-cutter.com_v4esuh.mp4"
+                type="video/mp4">
+        </video>
+
+        <!-- Layered overlays for 3D depth effect -->
+        <div class="hero-overlay-base"></div>
+        <div class="hero-overlay-gradient"></div>
+        <div class="hero-overlay-vignette"></div>
+
+        <!-- Main content -->
+        <div class="hero-container">
+            <div class="hero-content">
+                <!-- Floating badge -->
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    New Collection 2026
+                </div>
+                <p class="hero-eyebrow"></p>
+                <h1 class="hero-title">
+                    <span class="hero-title-line">Welcome to</span>
+                    <span class="hero-title-brand">ZAIVIAN</span>
+                </h1>
+                <p class="hero-subtitle">Discover our exclusive range of stylish and elegant women's clothing. Crafted
+                    with premium materials for comfort, confidence &amp; sophistication.</p>
+                <div class="hero-actions">
+                    <button class="hero-cta-primary" onclick="scrollToProducts()">
+                        <span>Shop Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <a href="#contact" class="hero-cta-secondary">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact Us</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom stats bar -->
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <i class="fas fa-shipping-fast"></i>
+                <span>Easy Shipping</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <i class="fas fa-gem"></i>
+                <span>Premium Quality</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <i class="fas fa-undo-alt"></i>
+                <span>Easy Returns</span>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="hero-scroll-indicator" onclick="scrollToProducts()">
+            <div class="hero-scroll-mouse">
+                <div class="hero-scroll-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Our Women's Collection</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <span class="close" onclick="closeCartModal()">&times;</span>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="cart-total">
+                <h4>Total: $<span id="cartTotal">0</span></h4>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content product-detail-modal">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Product Details</h3>
+                <span class="close" onclick="closeProductModal()">&times;</span>
+            </div>
+            <div class="product-detail-content">
+                <div class="product-detail-image-container">
+                    <div class="product-detail-image" id="productDetailImage">
+                        <span id="productModalImage">🖤</span>
+                    </div>
+                    <div class="image-carousel-controls" id="imageCarouselControls" style="display: none;">
+                        <button class="carousel-btn prev-btn" onclick="changeProductImage(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-btn next-btn" onclick="changeProductImage(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="image-thumbnails" id="imageThumbnails" style="display: none;">
+                        <!-- Thumbnails will be populated here -->
+                    </div>
+                </div>
+                <div class="product-detail-info">
+                    <h2 id="productModalName">Product Name</h2>
+                    <p class="product-detail-price">$<span id="productModalPrice">0</span></p>
+                    <p id="productModalShipping" class="shipping-info">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Shipping: $10</span>
+                    </p>
+                    <div id="productModalStock" class="stock-info" style="margin-bottom: 1rem;"></div>
+                    <div class="product-detail-description">
+                        <p>Premium quality women's clothing made with soft, comfortable fabric. Perfect for everyday
+                            wear and special occasions. Features include:</p>
+                        <ul>
+                            <li>100% Cotton blend material</li>
+                            <li>Comfortable fit for all-day wear</li>
+                            <li>Durable construction</li>
+                            <li>Machine washable</li>
+                            <li>Available in multiple sizes</li>
+                        </ul>
+                    </div>
+                    <div class="product-detail-sizes">
+                        <h4>Size Measurements:</h4>
+                        <div class="size-grid" id="productModalSizes">
+                            <!-- Sizes will be populated here -->
+                        </div>
+                    </div>
+                    <div class="product-size-selector">
+                        <div class="size-selector-header">
+                            <h4>Select Size: <span class="required-indicator">*</span></h4>
+                            <button class="size-chart-icon-btn" id="sizeChartBtn"
+                                onclick="openSizeChartModal(currentProductId)" title="View Size Chart"
+                                aria-label="View Size Chart">
+                                <i class="fas fa-ruler"></i>
+                            </button>
+                        </div>
+                        <div class="size-options" id="productSizeOptions">
+                            <!-- Size buttons will be populated here -->
+                        </div>
+                        <p class="size-error" id="sizeError"
+                            style="display: none; color: #e74c3c; font-size: 0.9rem; margin-top: 0.5rem;">
+                            <i class="fas fa-exclamation-circle"></i> Please select a size
+                        </p>
+                    </div>
+                    <div class="product-detail-actions">
+                        <button class="add-to-cart-detail" id="addToCartDetailBtn">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                        <button class="buy-now-btn" onclick="buyNow()">
+                            <i class="fas fa-bolt"></i> Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal" style="display: none;">
+        <div class="modal-content share-modal">
+            <div class="modal-header">
+                <h3>Share Product</h3>
+                <span class="close" onclick="closeShareModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="share-product-info" id="shareProductInfo">
+                    <!-- Product info will be populated here -->
+                </div>
+                <div class="share-options">
+                    <button class="share-option-btn whatsapp" onclick="shareToWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </button>
+                    <button class="share-option-btn facebook" onclick="shareToFacebook()">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Facebook</span>
+                    </button>
+                    <button class="share-option-btn twitter" onclick="shareToTwitter()">
+                        <i class="fab fa-twitter"></i>
+                        <span>Twitter</span>
+                    </button>
+                    <button class="share-option-btn copy-link" onclick="copyProductLink()">
+                        <i class="fas fa-link"></i>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Size Chart Modal -->
+    <div id="sizeChartModal" class="modal" style="display: none;">
+        <div class="modal-content size-chart-modal">
+            <div class="modal-header">
+                <h3>Size Chart</h3>
+                <span class="close" onclick="closeSizeChartModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="sizeChartContent" class="size-chart-content">
+                    <!-- Size chart table will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nayapay Contact Form Modal -->
+    <div id="nayapayContactModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Zelle Payment Details</h3>
+                <span class="close" onclick="closeNayapayModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 1.5rem; color: #666;">Please fill in your details and Zelle transaction ID to
+                    verify your payment.</p>
+                <form id="nayapayContactForm">
+                    <div class="form-group">
+                        <label for="nayapayName">Full Name *</label>
+                        <input type="text" id="nayapayName" name="nayapayName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nayapayEmail">Email *</label>
+                        <input type="email" id="nayapayEmail" name="nayapayEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nayapayPhone">Phone Number *</label>
+                        <input type="tel" id="nayapayPhone" name="nayapayPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nayapayAddress">Delivery Address *</label>
+                        <textarea id="nayapayAddress" name="nayapayAddress" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="nayapayTransactionId">Zelle Transaction ID *</label>
+                        <input type="text" id="nayapayTransactionId" name="nayapayTransactionId"
+                            placeholder="Enter your transaction ID" required>
+                    </div>
+                    <button type="submit" class="whatsapp-btn" style="width: 100%; margin-top: 1rem;">
+                        <i class="fab fa-whatsapp"></i>
+                        Send to WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Section -->
+    <section id="payment" class="payment-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Payment Options</h2>
+            <div class="payment-container">
+                <div class="payment-option nayapay" id="paymentOption">
+                    <div class="payment-header">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3 id="paymentMethodName">Zelle</h3>
+                    </div>
+                    <div class="payment-details">
+                        <p><strong>Account Number:</strong> <span id="paymentAccountNumber">732-789-7999</span></p>
+                        <p id="paymentInstructions">Send payment to the above Zelle US account and click verify for
+                            confirmation.</p>
+                        <button class="verify-btn" onclick="verifyPayment()">
+                            <i class="fab fa-whatsapp"></i>
+                            Verify Payment via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h3>Login</h3>
+                <span class="close" onclick="closeLoginModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="loginError" class="error-message" style="display: none;"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <i class="fas fa-envelope" style="margin-right: 0.5rem; color: var(--primary-color);"></i>
+                            Email *
+                        </label>
+                        <input type="email" id="loginEmail" name="loginEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <i class="fas fa-lock" style="margin-right: 0.5rem; color: var(--primary-color);"></i>
+                            Password *
+                        </label>
+                        <input type="password" id="loginPassword" name="loginPassword" placeholder="Enter your password"
+                            required>
+                    </div>
+                    <button type="submit" class="auth-btn primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <div style="text-align: right; margin-top: 0.5rem;">
+                        <a href="#" onclick="handleForgotPassword(); return false;"
+                            style="color: var(--primary-color); font-size: 0.9rem; text-decoration: none;">Forgot
+                            Password?</a>
+                    </div>
+                </form>
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+                <button type="button" class="auth-btn google" onclick="handleGoogleSignIn()">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <p class="auth-switch">
+                    Don't have an account? <a href="#" onclick="switchToSignup(); return false;">Sign Up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal" style="display: none;">
+        <div class="modal-content auth-modal">
+            <div class="modal-header">
+                <h3>Sign Up</h3>
+                <span class="close" onclick="closeSignupModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="signupError" class="error-message" style="display: none;"></div>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signupName">
+                            <i class="fas fa-user" style="margin-right: 0.5rem; color: var(--primary-color);"></i>
+                            Full Name *
+                        </label>
+                        <input type="text" id="signupName" name="signupName" placeholder="Enter your full name"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">
+                            <i class="fas fa-envelope" style="margin-right: 0.5rem; color: var(--primary-color);"></i>
+                            Email *
+                        </label>
+                        <input type="email" id="signupEmail" name="signupEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">
+                            <i class="fas fa-lock" style="margin-right: 0.5rem; color: var(--primary-color);"></i>
+                            Password *
+                        </label>
+                        <input type="password" id="signupPassword" name="signupPassword" placeholder="Create a password"
+                            minlength="6" required>
+                        <small>Password must be at least 6 characters</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">
+                            <i class="fas fa-lock" style="margin-right: 0.5rem; color: var(--primary-color);"></i>
+                            Confirm Password *
+                        </label>
+                        <input type="password" id="signupConfirmPassword" name="signupConfirmPassword"
+                            placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="auth-btn primary">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </form>
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+                <button type="button" class="auth-btn google" onclick="handleGoogleSignIn()">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <p class="auth-switch">
+                    Already have an account? <a href="#" onclick="switchToLogin(); return false;">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Section -->
+    <section id="profile" class="profile-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">My Profile</h2>
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <img src="https://res.cloudinary.com/djxycuebj/image/upload/v1771862671/users_icon_r24eut.png"
+                                alt="Profile" class="profile-avatar-img" id="profileAvatarImg">
+                        </div>
+                        <h3 id="profileName">Loading...</h3>
+                        <p id="profileEmail">Loading...</p>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="profile-btn" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+                <div class="favorites-section">
+                    <h3>My Favorites</h3>
+                    <div id="userFavoritesList" class="favorites-list">
+                        <div class="loading-state">
+                            <i class="fas fa-spinner fa-spin"></i> Loading favorites...
+                        </div>
+                    </div>
+                </div>
+                <div class="orders-section">
+                    <h3>My Orders</h3>
+                    <div id="userOrdersList" class="orders-list">
+                        <div class="loading-state">
+                            <i class="fas fa-spinner fa-spin"></i> Loading orders...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Have questions about our clothing? Need help with sizing? We're here to help!</p>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp Support Available</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Fast Delivery Nationwide</span>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hoodie">Product Interest</label>
+                            <select id="hoodie" name="hoodie" required>
+                                <option value="">Select a product</option>
+                                <option value="Elegant White Blouse">Elegant White Blouse</option>
+                                <option value="Floral Summer Dress">Floral Summer Dress</option>
+                                <option value="Casual Denim Shirt">Casual Denim Shirt</option>
+                                <option value="Classic Black Top">Classic Black Top</option>
+                                <option value="Stylish Pink Blouse">Stylish Pink Blouse</option>
+                                <option value="Elegant Navy Dress">Elegant Navy Dress</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message (Optional)</label>
+                            <textarea id="message" name="message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            Send to WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Support Button -->
+    <div class="whatsapp-support">
+        <a href="https://wa.me/923241126260?text=Hi! I need help with my order." target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Zaivian</h3>
+                    <p>Your destination for elegant women's fashion. Style meets sophistication in every piece.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61586444416474" target="_blank" class="social-facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/zaivian_store?igsh=cW9raW12ZGl1OGtu" target="_blank" class="social-instagram"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/923241126260" target="_blank" class="social-whatsapp"><i
+                                class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Zaivian. All rights reserved. | Created by M Imran</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK v8 (compatible with script tags) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Database Utilities -->
+    <script src="database.js"></script>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
